@@ -1,0 +1,17 @@
+version: 1.0
+provider:
+  name: openfaas
+  gateway: http://127.0.0.1:8080
+functions:
+  bi-anomaly-faas:
+    lang: python3-http-debian
+    handler: ./bi-anomaly-faas
+    image: ghcr.io/dannydenovi/bi-anomaly-faas:latest
+    environment:
+      exec_timeout: 5000s
+      read_timeout: 5000s
+      write_timeout: 5000s
+    annotations:
+      com.openfaas.scale.zero: "true"
+      com.openfaas.scale.min: "0"
+      com.openfaas.scale.max: "2"
